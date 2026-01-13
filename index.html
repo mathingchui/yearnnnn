@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Day X of Yearning For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: linear-gradient(-45deg, #1d2671, #c33764, #5f2c82, #49a09d);
+  background-size: 400% 400%;
+  animation: bgShift 15s ease infinite;
+}
+
+@keyframes bgShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* floating orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.35;
+}
+
+.orb.one {
+  width: 240px;
+  height: 240px;
+  background: #ff9a9e;
+  top: 5%;
+  left: 5%;
+}
+
+.orb.two {
+  width: 200px;
+  height: 200px;
+  background: #fad0c4;
+  bottom: 5%;
+  right: 5%;
+}
+
+/* card */
+.card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: rgba(255,255,255,0.16);
+  backdrop-filter: blur(16px);
+  border-radius: 28px;
+  padding: 32px 26px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+  text-align: center;
+}
+
+/* typography */
+h1 {
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin-bottom: 8px;
+}
+
+h1 span {
+  color: #ffd166;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.status {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+/* timer */
+.timer {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.time-box {
+  background: rgba(255,255,255,0.22);
+  border-radius: 16px;
+  padding: 12px 6px;
+}
+
+.number {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.label {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+
+/* thoughts */
+.thoughts {
+  text-align: left;
+  margin: 20px auto;
+  background: rgba(255,255,255,0.15);
+  padding: 16px;
+  border-radius: 16px;
+  font-size: 0.85rem;
+}
+
+.thoughts ul {
+  padding-left: 18px;
+  margin: 10px 0 0;
+}
+
+.thoughts li {
+  margin-bottom: 6px;
+}
+
+/* lines */
+.line {
+  margin: 20px 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.sarcasm {
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* button */
+.fake-btn {
+  margin-top: 14px;
+  padding: 10px 22px;
+  border-radius: 22px;
+  border: none;
+  background: linear-gradient(135deg, #ffd166, #ff9a9e);
+  color: #2b2b2b;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+footer {
+  margin-top: 18px;
+  font-size: 0.7rem;
+  opacity: 0.6;
+}
+
+/* mobile optimization */
+@media (max-height: 700px) {
+  .thoughts { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<div class="card">
+  <h1>Day <span id="dayCount">1</span> of <span>Yearning For You</span></h1>
+
+  <div class="subtitle">
+    Totally chill. Alarmingly calm. Definitely not emotionally compromised.
+  </div>
+
+  <div class="status">
+    Emotional Status: <strong>Under Control ✅</strong>
+  </div>
+
+  <div class="timer">
+    <div class="time-box"><div class="number" id="days">0</div><div class="label">Days</div></div>
+    <div class="time-box"><div class="number" id="hours">0</div><div class="label">Hours</div></div>
+    <div class="time-box"><div class="number" id="minutes">0</div><div class="label">Minutes</div></div>
+    <div class="time-box"><div class="number" id="seconds">0</div><div class="label">Seconds</div></div>
+  </div>
+
+  <div class="thoughts">
+    <p>Things I accidentally associate with you:</p>
+    <ul>
+      <li>Songs I didn’t even like before</li>
+      <li>Random streets</li>
+      <li>Late nights</li>
+      <li>Silences</li>
+      <li>Literally nothing, somehow</li>
+    </ul>
+  </div>
+
+  <div class="line">
+    I wake up. I exist. I yearn for you.<br>
+    <span class="sarcasm">In that order. Every single day.</span>
+  </div>
+
+  <div class="line" id="dynamicText"></div>
+
+  <button class="fake-btn" onclick="alert('Nice try. You’re still yearning.')">
+    Stop Yearning
+  </button>
+
+  <footer>
+    No feelings were harmed in the making of this site. (That’s a lie.)
+  </footer>
+</div>
+
+<script>
+  const startTime = 1768089000000; // 11 Jan 2026 IST
+
+  function updateTimer() {
+    const now = Date.now();
+    let diff = now - startTime;
+    if (diff < 0) diff = 0;
+
+    const totalSeconds = Math.floor(diff / 1000);
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    daysEl.textContent = days;
+    hoursEl.textContent = hours;
+    minutesEl.textContent = minutes;
+    secondsEl.textContent = seconds;
+    dayCount.textContent = days + 1;
+
+    dynamicText.textContent =
+      days < 2 ? "Yearning politely." :
+      days < 5 ? "Still pretending this is temporary." :
+      days < 10 ? "Yearning has settled in." :
+      "Anyway. Still you.";
+  }
+
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+  const dayCount = document.getElementById('dayCount');
+  const dynamicText = document.getElementById('dynamicText');
+
+  updateTimer();
+  setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
